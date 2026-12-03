@@ -1,0 +1,21 @@
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    app_name: str = "Pair Album"
+    env: str = "dev"
+    base_url: str = "http://localhost:8000"
+
+    secret_key: str = "dev-secret-key-change-me-in-prod-min-32-chars"
+    token_ttl_hours: int = 168
+    pbkdf2_iterations: int = 200_000
+
+    database_url: str = "sqlite+aiosqlite:///./album.db"
+
+    upload_dir: str = "static/uploads"
+    max_upload_bytes: int = 10 * 1024 * 1024
+
+
+settings = Settings()
