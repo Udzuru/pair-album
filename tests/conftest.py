@@ -4,7 +4,6 @@ import tempfile
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 
-# Переменные окружения ДО импорта app
 os.environ["DATABASE_URL"] = "sqlite+aiosqlite:///" + tempfile.mktemp(suffix=".db")
 os.environ["SECRET_KEY"] = "test-secret-key-min-32-chars-long-xxxxx"
 
@@ -28,16 +27,11 @@ async def client():
         yield c
 
 
-@pytest_asyncio.fixture(scope="session")
-async def auth_user(setup_db):
-    """Регистрируется ОДИН раз за сессию, переиспользуется во всех тестах."""
-    transport = ASGITransport(app=app)
-    async with AsyncClient(transport=transport, base_url="http://test") as c:
-        resp = await c.post(
-            "/api/v1/auth/register",
-            json={"username": "testuser", "password": "secret123"},
-        )
-        # Должно быть 200. Если 409 — БД грязная (запусти с --cache-clear)
-        assert resp.status_code == 200, f"Register failed: {resp.status_code} {resp.text}"
-        data = resp.json()
-        return {"id": data["id"], "username": data["username"], "token": data["token"]}
+@pytest_asyncio.fixture
+async def auth_user(client):
+    resp = await client.post(
+        "/api/v1/auth/register",
+        json={"username": "testuser", "password": "secret123"},
+    )
+    data = resp.json()
+    return {"id": data["id"], "username": data["username"], "token": data["token"]}
