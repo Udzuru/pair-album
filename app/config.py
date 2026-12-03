@@ -17,5 +17,11 @@ class Settings(BaseSettings):
     upload_dir: str = "static/uploads"
     max_upload_bytes: int = 10 * 1024 * 1024
 
+    # Юр. информация для лендинга
+    legal_entity: str = "ИП Иванов Иван Иванович"
+    legal_inn: str = "000000000000"
+    legal_email: str = "support@pair-album.ru"
+    pro_price_rub: int = 225
+
 
 settings = Settings()

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Тарифы — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <h1>Тарифы</h1>
+    <p class="lead">Начните бесплатно. Перейдите на Pro, когда понадобится больше альбомов и премиум-стикеров.</p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Free</h3>
+        <div class="price">0 ₽<span>/мес</span></div>
+        <ul class="features-list">
+          <li>✅ 1 альбом</li>
+          <li>✅ До 10 страниц</li>
+          <li>✅ Базовые стикеры</li>
+          <li>✅ Загрузка фото до 5 МБ</li>
+          <li>✅ Экспорт в PDF</li>
+          <li>✅ Поддержка по email (72 ч)</li>
+        </ul>
+        <a href="/app" class="btn secondary large">Начать бесплатно</a>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="badge-pro">Pro</div>
+        <h3>Pro</h3>
+        <div class="price">{{ pro_price_rub }} ₽<span>/мес</span></div>
+        <ul class="features-list">
+          <li>✅ Безлимит альбомов</li>
+          <li>✅ Безлимит страниц</li>
+          <li>✅ Все стикеры + премиум</li>
+          <li>✅ Загрузка фото до 10 МБ</li>
+          <li>✅ Приоритетная поддержка (24 ч)</li>
+          <li>✅ Всё из Free</li>
+        </ul>
+        <a href="/app" class="btn primary large">Оформить Pro</a>
+        <p class="hint-small">Оплата через ЮKassa. Отмена в любой момент.</p>
+      </div>
+    </div>
+
+    <div class="faq">
+      <h2>Частые вопросы</h2>
+      <details>
+        <summary>Можно ли отменить подписку?</summary>
+        <p>Да, в любой момент в настройках аккаунта. Подписка останется активной до конца оплаченного периода.</p>
+      </details>
+      <details>
+        <summary>Какие способы оплаты?</summary>
+        <p>Банковские карты, СБП, ЮMoney и другие способы через ЮKassa.</p>
+      </details>
+      <details>
+        <summary>Что будет с моими альбомами, если отменить Pro?</summary>
+        <p>Все альбомы останутся, но часть функций станет недоступна, если превышен лимит Free (например, более 1 альбома). Данные не удаляются.</p>
+      </details>
+      <details>
+        <summary>Есть ли возврат средств?</summary>
+        <p>В соответствии с <a href="/terms">Пользовательским соглашением</a>, возврат возможен в течение 14 дней, если функционал не использовался.</p>
+      </details>
+    </div>
+  </div>
+</section>
+{% endblock %}

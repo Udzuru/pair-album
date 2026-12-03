@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}{{ app_name }} — совместные фото-альбомы для пар и друзей{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h1>Создавайте совместные фото-альбомы.<br>Печатайте на память.</h1>
+      <p class="hero-sub">
+        Редактор в браузере: собирайте альбом с друзьями в реальном времени,
+        добавляйте фото, стикеры и подписи. На выходе — PDF формата A4, готовый к печати.
+      </p>
+      <div class="hero-cta">
+        <a href="/app" class="btn primary large">Начать бесплатно</a>
+        <a href="/pricing" class="btn secondary large">Тарифы</a>
+      </div>
+      <p class="hero-note">Бесплатно — 1 альбом. Pro — безлимит за {{ pro_price_rub }} ₽/мес.</p>
+    </div>
+    <div class="hero-preview">
+      <div class="preview-frame">
+        <div class="preview-page">
+          <div class="preview-photo">📸</div>
+          <div class="preview-sticker">❤️</div>
+          <div class="preview-caption">Наше лето ✨</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="features">
+  <div class="container">
+    <h2 class="section-title">Что умеет {{ app_name }}</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3>Совместное редактирование</h3>
+        <p>Пригласите друзей по нику или ID. Все изменения синхронизируются автоматически.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🖼️</div>
+        <h3>Редактор в браузере</h3>
+        <p>Загружайте фото, добавляйте текст, стикеры и рамки. Работает на телефоне и компьютере.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>Экспорт в PDF</h3>
+        <p>Готовый файл A4 — отдайте в типографию или распечатайте дома. Без водяных знаков.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Приватность</h3>
+        <p>Ваши фото видны только участникам альбома. Мы не публикуем их и не передаём третьим лицам.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="container">
+    <h2 class="section-title">Почему нам можно доверять</h2>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <h3>📜 Официальные документы</h3>
+        <p>Работаем как ИП. Есть <a href="/terms">Пользовательское соглашение</a> и <a href="/privacy">Политика конфиденциальности</a>.</p>
+      </div>
+      <div class="trust-card">
+        <h3>🔐 Данные защищены</h3>
+        <p>Пароли хранятся в виде хешей. Передача данных — по HTTPS. Доступ к альбомам — только у участников.</p>
+      </div>
+      <div class="trust-card">
+        <h3>💳 Прозрачная оплата</h3>
+        <p>Платежи через ЮKassa. Подписку можно отменить в любой момент — без штрафов и скрытых условий.</p>
+      </div>
+      <div class="trust-card">
+        <h3>📬 Поддержка</h3>
+        <p>Пишите на <a href="mailto:{{ legal_email }}">{{ legal_email }}</a>. Отвечаем в течение 72 часов (Pro — 24 часа).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container cta-inner">
+    <h2>Готовы собрать первый альбом?</h2>
+    <p>Бесплатно — без карты и без обязательств.</p>
+    <a href="/app" class="btn primary large">Открыть приложение</a>
+  </div>
+</section>
+
+{% endblock %}
