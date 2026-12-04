@@ -452,6 +452,15 @@ document.getElementById("invite-btn").onclick = async function () {
 
 /* Start */
 window.addEventListener("DOMContentLoaded", async function () {
+// OAuth callback: ?token=...
+const urlParams = new URLSearchParams(window.location.search);
+const oauthToken = urlParams.get("token");
+if (oauthToken) {
+    authToken = oauthToken;
+    localStorage.setItem("token", authToken);
+    // Очищаем URL от токена
+    window.history.replaceState({}, document.title, window.location.pathname);
+}
   if (authToken) {
     try {
       const res = await apiFetch(`${API}/auth/me`);

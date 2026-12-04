@@ -17,11 +17,15 @@ class Settings(BaseSettings):
     upload_dir: str = "static/uploads"
     max_upload_bytes: int = 10 * 1024 * 1024
 
-    # Юр. информация для лендинга
     legal_entity: str = "ИП Иванов Иван Иванович"
     legal_inn: str = "000000000000"
     legal_email: str = "support@pair-album.ru"
     pro_price_rub: int = 225
+
+    # OAuth Яндекс
+    oauth_yandex_client_id: str = ""
+    oauth_yandex_client_secret: str = ""
+    oauth_yandex_redirect_uri: str = "http://localhost:8000/api/v1/auth/oauth/yandex/callback"
 
 
 settings = Settings()

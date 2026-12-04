@@ -1,9 +1,10 @@
 from fastapi import APIRouter
 
-from app.api.v1 import albums, auth, uploads
+from app.api.v1 import albums, auth, oauth, uploads
 
 router = APIRouter(prefix="/api/v1")
 router.include_router(auth.router)
+router.include_router(oauth.router)
 router.include_router(albums.router)
 router.include_router(uploads.router)
 
