@@ -2,12 +2,25 @@ import uuid
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import selectinload
 
 from app.db.models import Album, AlbumMember, User
 
 
+class PlanLimitExceeded(Exception):
+    """Пользователь превысил лимит тарифа Free."""
+    pass
+
+
 async def create_album(db: AsyncSession, title: str, owner: User) -> Album:
+    # Лимит: Free — только 1 альбом
+    if owner.plan == "free":
+        result = await db.execute(
+            select(func.count(AlbumMember.album_id)).where(AlbumMember.user_id == owner.id)
+        )
+        count = result.scalar() or 0
+        if count >= 1:
+            raise PlanLimitExceeded("На тарифе Free доступен только 1 альбом. Оформите Pro для безлимита.")
+
     album = Album(title=title.strip() or "Новый альбом", owner_id=owner.id)
     db.add(album)
     await db.flush()
@@ -46,9 +59,7 @@ async def list_albums_for_user(db: AsyncSession, user_id: uuid.UUID) -> list[dic
     ]
 
 
-async def get_album_for_user(
-    db: AsyncSession, album_id: str, user_id: uuid.UUID
-) -> Album | None:
+async def get_album_for_user(db: AsyncSession, album_id: str, user_id: uuid.UUID) -> Album | None:
     try:
         aid = uuid.UUID(album_id)
     except (ValueError, TypeError):
@@ -62,11 +73,8 @@ async def get_album_for_user(
     return result.scalar_one_or_none()
 
 
-async def save_album_pages(
-    db: AsyncSession, album_id: str, user_id: uuid.UUID, pages_json: str
-) -> bool:
+async def save_album_pages(db: AsyncSession, album_id: str, user_id: uuid.UUID, pages_json: str) -> bool:
     import json
-
     try:
         pages = json.loads(pages_json)
     except json.JSONDecodeError:
@@ -113,9 +121,7 @@ async def add_member(db: AsyncSession, album_id: str, user_id: uuid.UUID) -> boo
     except (ValueError, TypeError):
         return False
     existing = await db.execute(
-        select(AlbumMember).where(
-            AlbumMember.album_id == aid, AlbumMember.user_id == user_id
-        )
+        select(AlbumMember).where(AlbumMember.album_id == aid, AlbumMember.user_id == user_id)
     )
     if existing.scalar_one_or_none():
         return False
@@ -147,10 +153,7 @@ async def get_members(db: AsyncSession, album_id: str) -> list[dict]:
     ]
 
 
-async def remove_member(
-    db: AsyncSession, album_id: str, target_id: str, requester_id: uuid.UUID
-) -> str:
-    """Returns: 'removed' | 'left' | 'forbidden' | 'not_found'."""
+async def remove_member(db: AsyncSession, album_id: str, target_id: str, requester_id: uuid.UUID) -> str:
     try:
         aid = uuid.UUID(album_id)
         tid = uuid.UUID(target_id)
@@ -165,9 +168,7 @@ async def remove_member(
         return "forbidden"
     if tid == album.owner_id:
         return "forbidden"
-    stmt = select(AlbumMember).where(
-        AlbumMember.album_id == aid, AlbumMember.user_id == tid
-    )
+    stmt = select(AlbumMember).where(AlbumMember.album_id == aid, AlbumMember.user_id == tid)
     result = await db.execute(stmt)
     member = result.scalar_one_or_none()
     if not member:

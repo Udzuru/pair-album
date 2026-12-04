@@ -23,12 +23,7 @@ def _ctx(request: Request, **extra) -> dict:
 
 
 def _render(request: Request, template: str, **extra) -> HTMLResponse:
-    # Новый Starlette: request передаётся отдельным параметром, не в context
-    return templates.TemplateResponse(
-        request=request,
-        name=template,
-        context=_ctx(request, **extra),
-    )
+    return templates.TemplateResponse(request=request, name=template, context=_ctx(request, **extra))
 
 
 @router.get("/", response_class=HTMLResponse)
@@ -59,3 +54,13 @@ async def terms(request: Request):
 @router.get("/cookies", response_class=HTMLResponse)
 async def cookies(request: Request):
     return _render(request, "cookies.html", page="cookies")
+
+
+@router.get("/billing/success", response_class=HTMLResponse)
+async def billing_success(request: Request):
+    return _render(request, "billing_success.html", page="billing")
+
+
+@router.get("/billing/fail", response_class=HTMLResponse)
+async def billing_fail(request: Request):
+    return _render(request, "billing_fail.html", page="billing")

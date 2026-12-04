@@ -22,10 +22,14 @@ class Settings(BaseSettings):
     legal_email: str = "support@pair-album.ru"
     pro_price_rub: int = 225
 
-    # OAuth Яндекс
     oauth_yandex_client_id: str = ""
     oauth_yandex_client_secret: str = ""
     oauth_yandex_redirect_uri: str = "http://localhost:8000/api/v1/auth/oauth/yandex/callback"
+
+    # ЮKassa
+    yookassa_shop_id: str = ""
+    yookassa_secret_key: str = ""
+    yookassa_return_url: str = "http://localhost:8000/billing/success"
 
 
 settings = Settings()

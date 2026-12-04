@@ -17,3 +17,35 @@
     };
   }
 })();
+// Кнопка "Оформить Pro"
+const proBtn = document.getElementById("pro-btn");
+if (proBtn) {
+  proBtn.onclick = async function () {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      window.location.href = "/app";
+      return;
+    }
+    proBtn.disabled = true;
+    proBtn.textContent = "Создаём платёж...";
+    try {
+      const res = await fetch("/api/v1/billing/subscribe", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token },
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        alert(err.detail || "Ошибка создания платежа");
+        proBtn.disabled = false;
+        proBtn.textContent = "Оформить Pro";
+        return;
+      }
+      const data = await res.json();
+      window.location.href = data.confirmation_url;
+    } catch (e) {
+      alert("Ошибка сети. Попробуйте ещё раз.");
+      proBtn.disabled = false;
+      proBtn.textContent = "Оформить Pro";
+    }
+  };
+}
