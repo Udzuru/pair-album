@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}Совместные фото-альбомы для пар и друзей. Редактор в браузере, экспорт в PDF для печати.{% endblock %}" />
+  <meta property="og:title" content="{% block og_title %}{{ app_name }}{% endblock %}" />
+  <meta property="og:description" content="{% block og_description %}Совместные фото-альбомы для пар и друзей{% endblock %}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ base_url }}{{ request.url.path }}" />
+  <meta property="og:image" content="{{ base_url }}/static/img/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg" />
+  <link rel="stylesheet" href="/static/css/site.css" />
+  {% block head %}{% endblock %}
+</head>
+<body class="page-{{ page }}">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <span class="logo-emoji">📸</span>
+      <span class="logo-text">{{ app_name }}</span>
+    </a>
+    <nav class="main-nav">
+      <a href="/#features" class="nav-link">Возможности</a>
+      <a href="/pricing" class="nav-link">Тарифы</a>
+      <a href="/app" class="nav-link nav-link-cta">Открыть приложение</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-main">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-col">
+      <strong>{{ app_name }}</strong>
+      <p class="footer-note">Совместные фото-альбомы с друзьями</p>
+    </div>
+    <div class="footer-col">
+      <strong>Документы</strong>
+      <a href="/terms">Пользовательское соглашение</a>
+      <a href="/privacy">Политика конфиденциальности</a>
+      <a href="/cookies">Политика cookies</a>
+    </div>
+    <div class="footer-col">
+      <strong>Реквизиты</strong>
+      <p>{{ legal_entity }}</p>
+      <p>ИНН: {{ legal_inn }}</p>
+      <a href="mailto:{{ legal_email }}">{{ legal_email }}</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {{ current_year }} {{ app_name }}</span>
+    <span>Все права защищены</span>
+  </div>
+</footer>
+
+<div id="cookie-banner" class="cookie-banner hidden">
+  <div class="cookie-content">
+    <span>Мы используем cookies для работы сервиса. Подробнее — <a href="/cookies">в Политике cookies</a>.</span>
+    <button id="cookie-accept" class="btn primary small">Принять</button>
+  </div>
+</div>
+
+<script src="/static/js/site.js" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

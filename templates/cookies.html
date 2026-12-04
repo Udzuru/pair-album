@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Политика cookies — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container legal">
+    <h1>Политика использования cookies</h1>
+    <p class="legal-meta">Редакция от 01.01.2025 · {{ legal_entity }}</p>
+
+    <h2>1. Что такое cookies</h2>
+    <p>
+      Cookies — это небольшие текстовые файлы, которые сохраняются в вашем
+      браузере при посещении сайта. Они помогают сайту «запоминать» ваши
+      действия и настройки.
+    </p>
+
+    <h2>2. Какие cookies мы используем</h2>
+
+    <h3>Строго необходимые</h3>
+    <p>
+      Обеспечивают работу Сервиса: аутентификация, сохранение сессии,
+      защита от CSRF. Без них Сервис не работает. Согласие не требуется,
+      но мы уведомляем вас об их использовании.
+    </p>
+
+    <h3>Функциональные</h3>
+    <p>
+      Запоминают ваши настройки: например, тему оформления, язык.
+      Можно отключить в браузере, но часть функций может стать недоступной.
+    </p>
+
+    <h3>Аналитические</h3>
+    <p>
+      Используем для понимания того, как используется Сервис: какие страницы
+      популярны, какие ошибки возникают. Это помогает нам улучшать продукт.
+      Подключаются только после вашего согласия через cookie-баннер.
+    </p>
+
+    <h2>3. Как управлять cookies</h2>
+    <p>
+      Вы можете отключить cookies в настройках браузера. Инструкции:
+    </p>
+    <ul>
+      <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener">Chrome</a></li>
+      <li><a href="https://support.mozilla.org/ru/kb/udalenie-kukov" target="_blank" rel="noopener">Firefox</a></li>
+      <li><a href="https://support.apple.com/ru-ru/guide/safari/sfri11471/mac" target="_blank" rel="noopener">Safari</a></li>
+      <li><a href="https://support.microsoft.com/ru-ru/microsoft-edge" target="_blank" rel="noopener">Edge</a></li>
+    </ul>
+
+    <h2>4. Согласие</h2>
+    <p>
+      При первом посещении вы видите cookie-баннер. Аналитические cookies
+      подключаются только после нажатия «Принять». Отозвать согласие можно,
+      очистив cookies в браузере.
+    </p>
+
+    <h2>5. Контакты</h2>
+    <p>
+      {{ legal_entity }}<br>
+      Email: <a href="mailto:{{ legal_email }}">{{ legal_email }}</a>
+    </p>
+  </div>
+</section>
+{% endblock %}
